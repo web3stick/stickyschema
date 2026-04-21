@@ -10,6 +10,7 @@
     "of",
     "strings",
   ];
+  let validation_results = ""
 </script>
 
 <!-- ============================================ -->
@@ -32,7 +33,7 @@
     <br />
     <button>VALIDATE</button>
     <br />
-    <p class="validation_results"></p>
+    <p class="validation_results_p">{validation_results}</p>
   </div>
 </section>
 
@@ -43,7 +44,7 @@
   div {
     text-align: left;
   }
-  .validation_results {
+  .validation_results_p {
     text-align: center;
   }
   input,
