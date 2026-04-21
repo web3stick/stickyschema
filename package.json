@@ -1,0 +1,24 @@
+{
+  "name": "stickyschema",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rsbuild build",
+    "dev": "rsbuild dev --open",
+    "format": "prettier --write .",
+    "preview": "rsbuild preview",
+    "svelte-check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "svelte": "^5.46.1"
+  },
+  "devDependencies": {
+    "@rsbuild/core": "^1.7.1",
+    "@rsbuild/plugin-svelte": "^1.0.11",
+    "prettier": "^3.7.3",
+    "prettier-plugin-svelte": "^3.5.1",
+    "svelte-check": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}
