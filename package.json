@@ -11,6 +11,7 @@
     "svelte-check": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
+    "@sleet-css/sticky-css": "^0.0.3",
     "svelte": "^5.46.1"
   },
   "devDependencies": {
