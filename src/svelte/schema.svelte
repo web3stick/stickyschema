@@ -1,4 +1,16 @@
-<script lang="ts"></script>
+<script lang="ts">
+  let schema_url =
+    "https://stickyschemas.near.page/array/array_of_strings.schema.json";
+  let sample_json = [
+    "this",
+    "schema",
+    "allows",
+    "an",
+    "array",
+    "of",
+    "strings",
+  ];
+</script>
 
 <!-- ============================================ -->
 <!-- ============================================ -->
@@ -10,13 +22,13 @@
   <div>
     <b>schema:</b>
     <br />
-    <input type="text" />
+    <input bind:value={schema_url} type="text" />
     <br />
     <b>json:</b>
     <br />
     <input type="file" />
     <br />
-    <textarea></textarea>
+    <textarea>{sample_json}</textarea>
     <br />
     <button>VALIDATE</button>
     <br />
