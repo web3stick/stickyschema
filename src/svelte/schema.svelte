@@ -120,5 +120,6 @@
   }
   textarea {
     resize: vertical;
+    height: 200px;
   }
 </style>
