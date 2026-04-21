@@ -1,16 +1,35 @@
 <script lang="ts">
+  import Ajv from "ajv";
+
   let schema_url =
     "https://stickyschemas.near.page/array/array_of_strings.schema.json";
-  let sample_json = [
-    "this",
-    "schema",
-    "allows",
-    "an",
-    "array",
-    "of",
-    "strings",
-  ];
-  let validation_results = ""
+  let sample_json = `[
+  "this",
+  "schema",
+  "allows",
+  "an",
+  "array",
+  "of",
+  "strings"
+]`;
+  let validation_results = "";
+
+  const ajv = new Ajv();
+
+  async function validate() {
+    try {
+      const schemaResponse = await fetch(schema_url);
+      const schema = await schemaResponse.json();
+      const validate_fn = ajv.compile(schema);
+      const json_data = JSON.parse(sample_json);
+      const valid = validate_fn(json_data);
+      validation_results = valid
+        ? "VALID"
+        : `INVALID: ${JSON.stringify(validate_fn.errors)}`;
+    } catch (e) {
+      validation_results = `ERROR: ${e}`;
+    }
+  }
 </script>
 
 <!-- ============================================ -->
@@ -31,7 +50,7 @@
     <br />
     <textarea>{sample_json}</textarea>
     <br />
-    <button>VALIDATE</button>
+    <button on:click={validate}>VALIDATE</button>
     <br />
     <p class="validation_results_p">{validation_results}</p>
   </div>
