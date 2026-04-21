@@ -1,8 +1,7 @@
 <script lang="ts">
   import Ajv from "ajv";
 
-  let schema_url =
-    "https://stickyschemas.near.page/array/array_of_strings.schema.json";
+  let schema_url = "/schemas/array_of_strings.schema.json";
   let sample_json = `[
   "this",
   "schema",
@@ -14,13 +13,14 @@
 ]`;
   let validation_results = "";
 
-  const ajv = new Ajv();
+  const ajv = new Ajv({ strict: false });
 
   async function validate() {
     try {
       const schemaResponse = await fetch(schema_url);
       const schema = await schemaResponse.json();
-      const validate_fn = ajv.compile(schema);
+      const { $schema, ...userSchema } = schema;
+      const validate_fn = ajv.compile(userSchema);
       const json_data = JSON.parse(sample_json);
       const valid = validate_fn(json_data);
       validation_results = valid
