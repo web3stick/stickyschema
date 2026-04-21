@@ -1,0 +1,12 @@
+/*==================================*/
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+
+  scroll-snap-align: start; /* <— THIS makes each section snap */
+}
+/*==================================*/
