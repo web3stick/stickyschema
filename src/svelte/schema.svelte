@@ -1,7 +1,12 @@
 <script lang="ts">
   import Ajv from "ajv";
   // ============================================
-  let schema_url = "/schemas/array_of_strings.schema.json";
+  let schema_text = `{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Array of Strings",
+  "type": "array",
+  "items": { "type": "string" }
+}`;
   let sample_json = `[
   "this",
   "schema",
@@ -12,26 +17,37 @@
   "strings"
 ]`;
   let validation_results = "";
-  let file_input: HTMLInputElement;
+  let json_file_input: HTMLInputElement;
+  let schema_file_input: HTMLInputElement;
   // ============================================
   const ajv = new Ajv({ strict: false });
   // ============================================
-  // handleFileChange
-  function handleFileChange(e: Event) {
+  // handleSchemaFileChange
+  function handleSchemaFileChange(e: Event) {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (file) {
+      file.text().then((text) => {
+        schema_text = text;
+        schema_file_input.value = "";
+      });
+    }
+  }
+  // ============================================
+  // handleJsonFileChange
+  function handleJsonFileChange(e: Event) {
     const file = (e.target as HTMLInputElement).files?.[0];
     if (file) {
       file.text().then((text) => {
         sample_json = text;
-        file_input.value = "";
+        json_file_input.value = "";
       });
     }
   }
   // ============================================
   // validate
-  async function validate() {
+  function validate() {
     try {
-      const schemaResponse = await fetch(schema_url);
-      const schema = await schemaResponse.json();
+      const schema = JSON.parse(schema_text);
       const { $schema, ...userSchema } = schema;
       const validate_fn = ajv.compile(userSchema);
       const json_data = JSON.parse(sample_json);
@@ -55,18 +71,25 @@
   <div>
     <b>schema:</b>
     <br />
-    <input bind:value={schema_url} type="text" />
-    <br />
-    <b>json:</b>
+    <textarea bind:value={schema_text}></textarea>
     <br />
     <input
       type="file"
       accept=".json,application/json"
-      bind:this={file_input}
-      on:change={handleFileChange}
+      bind:this={schema_file_input}
+      on:change={handleSchemaFileChange}
     />
     <br />
+    <b>json:</b>
+    <br />
     <textarea>{sample_json}</textarea>
+    <br />
+    <input
+      type="file"
+      accept=".json,application/json"
+      bind:this={json_file_input}
+      on:change={handleJsonFileChange}
+    />
     <br />
     <button on:click={validate}>VALIDATE</button>
     <br />
