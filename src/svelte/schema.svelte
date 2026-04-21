@@ -1,6 +1,6 @@
 <script lang="ts">
   import Ajv from "ajv";
-
+  // ============================================
   let schema_url = "/schemas/array_of_strings.schema.json";
   let sample_json = `[
   "this",
@@ -12,9 +12,22 @@
   "strings"
 ]`;
   let validation_results = "";
-
+  let file_input: HTMLInputElement;
+  // ============================================
   const ajv = new Ajv({ strict: false });
-
+  // ============================================
+  // handleFileChange
+  function handleFileChange(e: Event) {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (file) {
+      file.text().then((text) => {
+        sample_json = text;
+        file_input.value = "";
+      });
+    }
+  }
+  // ============================================
+  // validate
   async function validate() {
     try {
       const schemaResponse = await fetch(schema_url);
@@ -46,7 +59,12 @@
     <br />
     <b>json:</b>
     <br />
-    <input type="file" />
+    <input
+      type="file"
+      accept=".json,application/json"
+      bind:this={file_input}
+      on:change={handleFileChange}
+    />
     <br />
     <textarea>{sample_json}</textarea>
     <br />
@@ -65,6 +83,9 @@
   }
   .validation_results_p {
     text-align: center;
+    width: 500px;
+    max-width: 90vw;
+    box-sizing: border-box;
   }
   input,
   textarea,
