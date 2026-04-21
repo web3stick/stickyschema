@@ -2,7 +2,7 @@ import { mount } from "svelte";
 import App from "./App.svelte";
 import "./css/index.css";
 import "./ts/hello";
-import "@sleet-css/sticky-css/main.css"
+import "@sleet-css/sticky-css/main.css";
 // ========================================
 function start() {
   const target = document.getElementById("root");

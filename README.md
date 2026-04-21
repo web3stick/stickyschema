@@ -1,11 +1,11 @@
 # stickyschema
+
 🟨 simple json schemas
 
-
-
---- 
+---
 
 DEV
+
 ```bash
 bun i
 bun run dev
