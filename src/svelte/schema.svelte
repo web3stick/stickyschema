@@ -17,6 +17,10 @@
     <input type="file" />
     <br />
     <textarea></textarea>
+    <br />
+    <button>VALIDATE</button>
+    <br />
+    <p class="validation_results"></p>
   </div>
 </section>
 
@@ -27,14 +31,18 @@
   div {
     text-align: left;
   }
+  .validation_results {
+    text-align: center;
+  }
   input,
-  textarea {
+  textarea,
+  button {
     width: 500px;
     max-width: 90vw;
     box-sizing: border-box;
     font-size: 20px;
   }
   textarea {
-      resize: vertical;
+    resize: vertical;
   }
 </style>
